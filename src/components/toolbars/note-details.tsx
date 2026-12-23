@@ -58,7 +58,9 @@ import { FolderAddIcon } from "@hugeicons/core-free-icons";
 import Link from "next/link";
 
 interface NoteDetailsProps {
-  children: ReactElement;
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  // children: ReactElement;
   note: NoteWithNoteTags;
   folders: FolderDropdownItem[];
   tags: TagWithNoteTags[];
@@ -71,13 +73,15 @@ type FormValues = {
 };
 
 export function NoteDetails({
-  children,
+  open,
+  setOpen,
+  // children,
   note,
   folders,
   tags,
 }: NoteDetailsProps) {
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+  // const [open, setOpen] = useState(false);
   const [availableTags, setAvailableTags] = useState(tags);
   const [selectedTags, setSelectedTags] = useState<typeof tags>([]);
   const [isSaving, setIsSaving] = useState(false);
@@ -169,10 +173,10 @@ export function NoteDetails({
 
   return (
     <Sheet open={open} onOpenChange={handleOpenChange}>
-      <SheetTrigger
+      {/*<SheetTrigger
         nativeButton={false}
         render={(props) => cloneElement(children, props)}
-      ></SheetTrigger>
+      ></SheetTrigger>*/}
       <SheetContent className="w-full! max-w-115!">
         <form onSubmit={onSubmit} className="contents">
           <FieldSet className="flex flex-col items-center gap-5 p-4">

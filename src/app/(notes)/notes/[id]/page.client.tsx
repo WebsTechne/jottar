@@ -1,5 +1,6 @@
 "use client";
 
+import { useTheme } from "next-themes";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
@@ -7,15 +8,29 @@ import { useEditor, type Extension, type JSONContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { toast } from "sonner";
 
-import { ThemeToggle } from "@/components/theme-toggle";
 import { updateNote } from "@/lib/actions/note-actions";
 import { Button } from "@/components/ui/button";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { type FolderDropdownItem } from "@/lib/fetch/get-folders";
 import { type TagWithNoteTags } from "@/lib/fetch/get-tags";
-import { ArrowLeft02Icon } from "@hugeicons/core-free-icons";
+import {
+  ArrowLeft02Icon,
+  Edit04Icon,
+  Folder01Icon,
+  Folder02Icon,
+  MoonIcon,
+  MoreVerticalIcon,
+  Sun03Icon,
+} from "@hugeicons/core-free-icons";
 import { NoteDetails } from "@/components/toolbars/note-details";
 import { NoteWithNoteTags } from "./page";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Badge } from "@/components/ui/badge";
 
 const Editor = dynamic(
   () => import("@/components/editor").then((mod) => mod.Editor),
@@ -71,6 +86,9 @@ interface NotePageClientProps {
 const NotePageClient = ({ note, folders, tags }: NotePageClientProps) => {
   const [isSaving, setIsSaving] = useState(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+
+  const { resolvedTheme: theme, setTheme } = useTheme();
 
   const router = useRouter();
 
@@ -183,32 +201,99 @@ const NotePageClient = ({ note, folders, tags }: NotePageClientProps) => {
   return (
     <>
       <header className="bg-background sticky top-0 z-1000 flex h-12 items-center justify-between gap-1 border px-2 py-2">
-        <Button variant="ghost" size="icon-sm" onClick={() => router.back()}>
-          <HugeiconsIcon
-            icon={ArrowLeft02Icon}
-            size={24}
-            strokeWidth={2}
-            className="size-6!"
-          />
-        </Button>
+        <section className="flex-between gap-1">
+          <Button variant="ghost" size="icon-sm" onClick={() => router.back()}>
+            <HugeiconsIcon
+              icon={ArrowLeft02Icon}
+              size={24}
+              // strokeWidth={2}
+              className="size-6!"
+            />
+          </Button>
 
-        <NoteDetails note={note} folders={folders} tags={tags}>
+          <span className="inline-block w-max max-w-[20ch] text-lg font-semibold">
+            {note.title}
+          </span>
+
+          <Badge variant="secondary" className="px-3">
+            <HugeiconsIcon icon={Folder01Icon} strokeWidth={2} />
+            {folders.map((f) => (f.id === note.folderId ? f.name : ""))}
+          </Badge>
+        </section>
+
+        {/*<NoteDetails note={note} folders={folders} tags={tags}>
           <div className="bg-muted text-muted-foreground! flex h-full max-w-100 flex-1 cursor-pointer items-center justify-center rounded-full">
             <span className="relative line-clamp-1 max-w-50">
               {note.title || "Untitled Note "}
             </span>
           </div>
-        </NoteDetails>
+        </NoteDetails>*/}
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        {/*<div className="flex items-center gap-2 sm:gap-3">
           <ThemeToggle />
-        </div>
+        </div>*/}
+
+        <section className="flex-between gap-2">
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={<Button size="icon-sm" variant="ghost" />}
+            >
+              <HugeiconsIcon
+                icon={MoreVerticalIcon}
+                size={24}
+                // strokeWidth={1.5}
+                className="size-6!"
+              />
+            </DropdownMenuTrigger>
+
+            <DropdownMenuContent>
+              <DropdownMenuItem onClick={() => setDetailsOpen((p) => !p)}>
+                <HugeiconsIcon
+                  icon={Edit04Icon}
+                  // strokeWidth={2}
+                  className="size-4.5!"
+                />
+                Edit details
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              >
+                {theme === "dark" ? (
+                  <span className="group">
+                    <HugeiconsIcon
+                      icon={Sun03Icon}
+                      strokeWidth={2}
+                      className="size-4.5!"
+                    />
+                  </span>
+                ) : (
+                  <span className="group">
+                    <HugeiconsIcon
+                      icon={MoonIcon}
+                      strokeWidth={2}
+                      className="size-4.5!"
+                    />
+                  </span>
+                )}
+                Toggle theme
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </section>
       </header>
       <Editor
         editor={editor}
         onSave={handleSave}
         isSaving={isSaving}
         hasUnsavedChanges={hasUnsavedChanges}
+      />
+
+      <NoteDetails
+        open={detailsOpen}
+        setOpen={setDetailsOpen}
+        note={note}
+        folders={folders}
+        tags={tags}
       />
     </>
   );

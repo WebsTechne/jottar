@@ -45,13 +45,15 @@ function SharedNoteClient({ note }: { note: SharedNote }) {
             <HugeiconsIcon
               icon={ArrowLeft02Icon}
               size={24}
-              strokeWidth={2}
+              // strokeWidth={2}
               className="size-6!"
             />
           </Button>
+
           <span className="inline-block w-max max-w-[20ch] text-lg font-semibold">
             {note.title}
           </span>
+
           {!note.allowCopy && (
             <Badge variant="secondary" className="px-3">
               <HugeiconsIcon icon={LockKeyholeFreeIcons} strokeWidth={2} />
