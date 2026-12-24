@@ -8,7 +8,7 @@ import { useEditor, type Extension, type JSONContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { toast } from "sonner";
 
-import { updateNote } from "@/lib/actions/note-actions";
+import { toggleFavorite, updateNote } from "@/lib/actions/note-actions";
 import { Button } from "@/components/ui/button";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { type FolderDropdownItem } from "@/lib/fetch/get-folders";
@@ -17,9 +17,9 @@ import {
   ArrowLeft02Icon,
   Edit04Icon,
   Folder01Icon,
-  Folder02Icon,
   MoonIcon,
   MoreVerticalIcon,
+  StarIcon,
   Sun03Icon,
 } from "@hugeicons/core-free-icons";
 import { NoteDetails } from "@/components/toolbars/note-details";
@@ -87,6 +87,7 @@ const NotePageClient = ({ note, folders, tags }: NotePageClientProps) => {
   const [isSaving, setIsSaving] = useState(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [isFavorite, setIsFavorite] = useState(note.favorite);
 
   const { resolvedTheme: theme, setTheme } = useTheme();
 
@@ -198,10 +199,26 @@ const NotePageClient = ({ note, folders, tags }: NotePageClientProps) => {
     }
   };
 
+  const handleToggleFavorite = async () => {
+    const previous = isFavorite;
+    setIsFavorite(!previous); // optimistic
+
+    try {
+      const result = await toggleFavorite(note.id);
+      if (result?.error) {
+        setIsFavorite(previous);
+        toast.error(result.error);
+      }
+    } catch {
+      setIsFavorite(previous);
+      toast.error("Couldn't update favorite");
+    }
+  };
+
   return (
     <>
       <header className="bg-background sticky top-0 z-1000 flex h-12 items-center justify-between gap-1 border px-2 py-2">
-        <section className="flex-between gap-1">
+        <section className="flex-start flex-1 gap-1">
           <Button variant="ghost" size="icon-sm" onClick={() => router.back()}>
             <HugeiconsIcon
               icon={ArrowLeft02Icon}
@@ -211,27 +228,17 @@ const NotePageClient = ({ note, folders, tags }: NotePageClientProps) => {
             />
           </Button>
 
-          <span className="inline-block w-max max-w-[20ch] text-lg font-semibold">
-            {note.title}
-          </span>
-
-          <Badge variant="secondary" className="px-3">
-            <HugeiconsIcon icon={Folder01Icon} strokeWidth={2} />
-            {folders.map((f) => (f.id === note.folderId ? f.name : ""))}
-          </Badge>
-        </section>
-
-        {/*<NoteDetails note={note} folders={folders} tags={tags}>
-          <div className="bg-muted text-muted-foreground! flex h-full max-w-100 flex-1 cursor-pointer items-center justify-center rounded-full">
-            <span className="relative line-clamp-1 max-w-50">
-              {note.title || "Untitled Note "}
+          <div className="flex-start max-full w-max flex-1 gap-1">
+            {/* max-w-[calc(40ch+60px)]  */}
+            <span className="inline-block w-max max-w-full truncate text-lg font-semibold">
+              {note.title}
             </span>
+            <Badge variant="secondary" className="hidden px-3 sm:inline-flex">
+              <HugeiconsIcon icon={Folder01Icon} strokeWidth={2} />
+              {folders.map((f) => (f.id === note.folderId ? f.name : ""))}
+            </Badge>
           </div>
-        </NoteDetails>*/}
-
-        {/*<div className="flex items-center gap-2 sm:gap-3">
-          <ThemeToggle />
-        </div>*/}
+        </section>
 
         <section className="flex-between gap-2">
           <DropdownMenu>
@@ -247,6 +254,7 @@ const NotePageClient = ({ note, folders, tags }: NotePageClientProps) => {
             </DropdownMenuTrigger>
 
             <DropdownMenuContent>
+              {/* Edit Details*/}
               <DropdownMenuItem onClick={() => setDetailsOpen((p) => !p)}>
                 <HugeiconsIcon
                   icon={Edit04Icon}
@@ -255,6 +263,23 @@ const NotePageClient = ({ note, folders, tags }: NotePageClientProps) => {
                 />
                 Edit details
               </DropdownMenuItem>
+
+              {/* Toggle Favorite*/}
+              <DropdownMenuItem onClick={handleToggleFavorite}>
+                {isFavorite ? (
+                  <>
+                    <HugeiconsIcon icon={StarIcon} fill="currentColor" />
+                    Remove from favorites
+                  </>
+                ) : (
+                  <>
+                    <HugeiconsIcon icon={StarIcon} strokeWidth={2} />
+                    Add to favorites
+                  </>
+                )}
+              </DropdownMenuItem>
+
+              {/* Toggle Theme */}
               <DropdownMenuItem
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               >

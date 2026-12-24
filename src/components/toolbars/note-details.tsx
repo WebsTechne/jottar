@@ -87,7 +87,7 @@ export function NoteDetails({
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
 
-  const [tagQuery, setTagQuery] = useState("");
+  // const [tagQuery, setTagQuery] = useState("");
 
   const initialTagIds = note.noteTags.map((nt) => nt.tagId);
 
