@@ -36,7 +36,7 @@ const Editor = ({
 
   return (
     <div className="relative w-full overflow-hidden rounded-b-2xl pb-3">
-      <div className="bg-background fixed top-(--header-h) left-0 z-20 flex w-full items-center justify-between overflow-clip rounded-b-2xl border border-t-0 px-2 py-2">
+      <div className="bg-background fixed top-(--header-h) left-0 z-20 flex w-full items-center justify-between overflow-clip border-b px-2 py-2">
         <ScrollArea className="w-full">
           <div className="flex items-center gap-2">
             <UndoToolbar editor={editor} />

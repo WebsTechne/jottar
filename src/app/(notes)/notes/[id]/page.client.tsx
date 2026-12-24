@@ -217,8 +217,8 @@ const NotePageClient = ({ note, folders, tags }: NotePageClientProps) => {
 
   return (
     <>
-      <header className="bg-background sticky top-0 z-1000 flex h-12 items-center justify-between gap-1 border px-2 py-2">
-        <section className="flex-start flex-1 gap-1">
+      <header className="bg-background sticky top-0 z-1000 flex h-12 items-center justify-between gap-1 border-b px-1 py-2">
+        <section className="flex-start min-w-0 flex-1 gap-1">
           <Button variant="ghost" size="icon-sm" onClick={() => router.back()}>
             <HugeiconsIcon
               icon={ArrowLeft02Icon}
@@ -228,10 +228,9 @@ const NotePageClient = ({ note, folders, tags }: NotePageClientProps) => {
             />
           </Button>
 
-          <div className="flex-start max-full w-max flex-1 gap-1">
-            {/* max-w-[calc(40ch+60px)]  */}
-            <span className="inline-block w-max max-w-full truncate text-lg font-semibold">
-              {note.title}
+          <div className="flex-start min-w-0 flex-1 gap-1">
+            <span className="truncate text-lg font-semibold">
+              {note.title ?? "Untitled Note"}
             </span>
             <Badge variant="secondary" className="hidden px-3 sm:inline-flex">
               <HugeiconsIcon icon={Folder01Icon} strokeWidth={2} />
@@ -240,7 +239,7 @@ const NotePageClient = ({ note, folders, tags }: NotePageClientProps) => {
           </div>
         </section>
 
-        <section className="flex-between gap-2">
+        <section className="flex-between shrink-0 gap-1">
           <DropdownMenu>
             <DropdownMenuTrigger
               render={<Button size="icon-sm" variant="ghost" />}
@@ -248,7 +247,7 @@ const NotePageClient = ({ note, folders, tags }: NotePageClientProps) => {
               <HugeiconsIcon
                 icon={MoreVerticalIcon}
                 size={24}
-                // strokeWidth={1.5}
+                strokeWidth={1.5}
                 className="size-6!"
               />
             </DropdownMenuTrigger>
