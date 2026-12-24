@@ -46,7 +46,7 @@ export type ButtonProps = React.ComponentPropsWithRef<typeof ButtonPrimitive> &
   VariantProps<typeof buttonVariants>;
 
 const Button = React.forwardRef<
-  React.ElementRef<typeof ButtonPrimitive>,
+  React.ComponentRef<typeof ButtonPrimitive>,
   ButtonProps
 >(({ className, variant = "default", size = "default", ...props }, ref) => {
   return (

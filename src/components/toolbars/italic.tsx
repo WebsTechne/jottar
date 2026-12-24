@@ -2,14 +2,14 @@
 
 import React from "react";
 
-import { Button, type ButtonProps } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { type Editor } from "@tiptap/react";
+import { useEditorState, type Editor } from "@tiptap/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { TextItalicIcon } from "@hugeicons/core-free-icons";
 
@@ -18,9 +18,19 @@ type ItalicToolbarProps = {
 } & React.ComponentPropsWithoutRef<typeof Button>;
 
 const ItalicToolbar = React.forwardRef<
-  React.ElementRef<typeof Button>,
+  React.ComponentRef<typeof Button>,
   ItalicToolbarProps
 >(({ className, editor, onClick, children, ...props }, ref) => {
+  // Subscribe to editor state changes:
+  const { isItalic, canItalic } = useEditorState({
+    editor,
+    selector: (ctx) => ({
+      isItalic: ctx.editor?.isActive("italic") ?? false,
+      canItalic:
+        ctx.editor?.can().chain().focus().toggleItalic().run() ?? false,
+    }),
+  }) ?? { isItalic: false, canItalic: false };
+
   return (
     <Tooltip>
       <TooltipTrigger
@@ -29,15 +39,15 @@ const ItalicToolbar = React.forwardRef<
             variant="ghost"
             size="icon"
             className={cn(
-              "h-8 w-8",
-              editor?.isActive("italic") && "bg-accent! active",
+              "size-8 rounded-md!",
+              isItalic && "bg-accent! text-accent-foreground active",
               className,
             )}
             onClick={(e) => {
               editor?.chain().focus().toggleItalic().run();
               onClick?.(e);
             }}
-            disabled={!editor?.can().chain().focus().toggleItalic().run()}
+            disabled={!canItalic}
             ref={ref}
             {...props}
           />

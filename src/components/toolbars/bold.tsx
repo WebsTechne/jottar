@@ -2,14 +2,14 @@
 
 import React from "react";
 
-import { Button, type ButtonProps } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { type Editor } from "@tiptap/react";
+import { useEditorState, type Editor } from "@tiptap/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { TextBoldIcon } from "@hugeicons/core-free-icons";
 
@@ -18,9 +18,18 @@ type BoldToolbarProps = {
 } & React.ComponentPropsWithoutRef<typeof Button>;
 
 const BoldToolbar = React.forwardRef<
-  React.ElementRef<typeof Button>,
+  React.ComponentRef<typeof Button>,
   BoldToolbarProps
 >(({ className, editor, onClick, children, ...props }, ref) => {
+  // Subscribe to editor state changes:
+  const { isBold, canBold } = useEditorState({
+    editor,
+    selector: (ctx) => ({
+      isBold: ctx.editor?.isActive("bold") ?? false,
+      canBold: ctx.editor?.can().chain().focus().toggleBold().run() ?? false,
+    }),
+  }) ?? { isBold: false, canBold: false };
+
   return (
     <Tooltip>
       <TooltipTrigger
@@ -29,27 +38,22 @@ const BoldToolbar = React.forwardRef<
             variant="ghost"
             size="icon"
             className={cn(
-              "h-8 w-8",
-              editor?.isActive("bold") && "bg-accent! active",
+              "size-8 rounded-md!",
+              isBold && "bg-accent! text-accent-foreground active",
               className,
             )}
             onClick={(e) => {
               editor?.chain().focus().toggleBold().run();
               onClick?.(e);
             }}
-            disabled={!editor?.can().chain().focus().toggleBold().run()}
+            disabled={!canBold}
             ref={ref}
             {...props}
           />
         }
       >
         {children || (
-          <HugeiconsIcon
-            icon={TextBoldIcon}
-            size={18}
-            color="currentColor"
-            strokeWidth={3}
-          />
+          <HugeiconsIcon icon={TextBoldIcon} size={18} strokeWidth={3} />
         )}
       </TooltipTrigger>
       <TooltipContent>

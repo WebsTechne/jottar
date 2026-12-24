@@ -89,6 +89,8 @@ const NotePageClient = ({ note, folders, tags }: NotePageClientProps) => {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [isFavorite, setIsFavorite] = useState(note.favorite);
 
+  const folder = folders.find((f) => f.id === note.folderId);
+
   const { resolvedTheme: theme, setTheme } = useTheme();
 
   const router = useRouter();
@@ -234,7 +236,7 @@ const NotePageClient = ({ note, folders, tags }: NotePageClientProps) => {
             </span>
             <Badge variant="secondary" className="hidden px-3 sm:inline-flex">
               <HugeiconsIcon icon={Folder01Icon} strokeWidth={2} />
-              {folders.map((f) => (f.id === note.folderId ? f.name : ""))}
+              {folder?.name ?? "No folder"}
             </Badge>
           </div>
         </section>

@@ -242,7 +242,7 @@ const ShareNoteBody = ({
             </Button>
           </DrawerClose>
           <Button type="submit" form="share-options-form" className="h-11!">
-            {isSubmitting ? <Spinner /> : "Share"}
+            {isSubmitting ? <Spinner /> : "Update"}
           </Button>
         </DrawerFooter>
       ) : (
@@ -260,7 +260,7 @@ const ShareNoteBody = ({
             Cancel
           </DialogClose>
           <Button type="submit" form="share-options-form" className="h-11!">
-            {isSubmitting ? <Spinner /> : "Share"}
+            {isSubmitting ? <Spinner /> : "Update"}
           </Button>
         </DialogFooter>
       )}

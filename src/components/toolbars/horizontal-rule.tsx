@@ -2,7 +2,7 @@
 
 import React from "react";
 
-import { Button, type ButtonProps } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
@@ -18,7 +18,7 @@ type HorizontalRuleToolbarProps = {
 } & React.ComponentPropsWithoutRef<typeof Button>;
 
 const HorizontalRuleToolbar = React.forwardRef<
-  React.ElementRef<typeof Button>,
+  React.ComponentRef<typeof Button>,
   HorizontalRuleToolbarProps
 >(({ className, editor, onClick, children, ...props }, ref) => {
   return (
@@ -28,7 +28,7 @@ const HorizontalRuleToolbar = React.forwardRef<
           <Button
             variant="ghost"
             size="icon"
-            className={cn("h-8 w-8", className)}
+            className={cn("size-8 rounded-md!", className)}
             onClick={(e) => {
               editor?.chain().focus().setHorizontalRule().run();
               onClick?.(e);

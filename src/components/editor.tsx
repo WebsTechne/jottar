@@ -1,6 +1,8 @@
 "use client";
 
 import { Separator } from "@/components/ui/separator";
+
+// Toolbar features
 import { BlockquoteToolbar } from "@/components/toolbars/blockquote";
 import { BoldToolbar } from "@/components/toolbars/bold";
 import { BulletListToolbar } from "@/components/toolbars/bullet-list";
@@ -10,9 +12,11 @@ import { HardBreakToolbar } from "@/components/toolbars/hard-break";
 import { HorizontalRuleToolbar } from "@/components/toolbars/horizontal-rule";
 import { ItalicToolbar } from "@/components/toolbars/italic";
 import { OrderedListToolbar } from "@/components/toolbars/ordered-list";
-import { RedoToolbar } from "@/components/toolbars/redo";
 import { StrikeThroughToolbar } from "@/components/toolbars/strikethrough";
 import { UndoToolbar } from "@/components/toolbars/undo";
+import { RedoToolbar } from "@/components/toolbars/redo";
+// End of toolbar features
+
 import { EditorContent, type Editor as EditorType } from "@tiptap/react";
 import { ScrollArea } from "./ui/scroll-area";
 import { SaveButton } from "./toolbars/save-button";
@@ -38,7 +42,7 @@ const Editor = ({
     <div className="relative w-full overflow-hidden rounded-b-2xl pb-3">
       <div className="bg-background fixed top-(--header-h) left-0 z-20 flex w-full items-center justify-between overflow-clip border-b px-2 py-2">
         <ScrollArea className="w-full">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <UndoToolbar editor={editor} />
             <RedoToolbar editor={editor} />
             <Separator orientation="vertical" className="h-7" />

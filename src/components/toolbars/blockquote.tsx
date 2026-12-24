@@ -2,14 +2,14 @@
 
 import React from "react";
 
-import { Button, ButtonProps } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { type Editor } from "@tiptap/react";
+import { useEditorState, type Editor } from "@tiptap/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { LeftToRightBlockQuoteIcon } from "@hugeicons/core-free-icons";
 
@@ -18,9 +18,19 @@ type BlockquoteToolbarProps = {
 } & React.ComponentPropsWithoutRef<typeof Button>;
 
 const BlockquoteToolbar = React.forwardRef<
-  React.ElementRef<typeof Button>,
+  React.ComponentRef<typeof Button>,
   BlockquoteToolbarProps
 >(({ className, editor, onClick, children, ...props }, ref) => {
+  // Subscribe to editor state changes:
+  const { isBlockquote, canBlockquote } = useEditorState({
+    editor,
+    selector: (ctx) => ({
+      isBlockquote: ctx.editor?.isActive("blockquote") ?? false,
+      canBlockquote:
+        ctx.editor?.can().chain().focus().toggleBlockquote().run() ?? false,
+    }),
+  }) ?? { isBlockquote: false, canBlockquote: false };
+
   return (
     <Tooltip>
       <TooltipTrigger
@@ -29,15 +39,15 @@ const BlockquoteToolbar = React.forwardRef<
             variant="ghost"
             size="icon"
             className={cn(
-              "h-8 w-8",
-              editor?.isActive("blockquote") && "bg-accent! active",
+              "size-8 rounded-md!",
+              isBlockquote && "bg-accent! text-accent-foreground active",
               className,
             )}
             onClick={(e) => {
               editor?.chain().focus().toggleBlockquote().run();
               onClick?.(e);
             }}
-            disabled={!editor?.can().chain().focus().toggleBlockquote().run()}
+            disabled={!canBlockquote}
             ref={ref}
             {...props}
           />
