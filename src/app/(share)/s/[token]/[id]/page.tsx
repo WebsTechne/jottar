@@ -1,6 +1,6 @@
 import prisma from "@/lib/prisma";
 import { notFound } from "next/navigation";
-import { SharedNoteClient } from "../../[token]/page.client";
+import { SharedNoteClient } from "../page.client";
 
 interface SharedPageProps {
   params: Promise<{
