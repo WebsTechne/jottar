@@ -27,7 +27,7 @@ const NoteDetailsBody = ({
   folder: string;
 }) => {
   return (
-    <div className="flex flex-col gap-4 px-2">
+    <div className="flex-col gap-4 px-2">
       <p className="flex items-center gap-1">
         <span>Favorite: </span>
         <span className="font-mono">{note.favorite ? "Yes" : "No"}</span>
@@ -99,7 +99,7 @@ const NoteDetails = ({
   if (isMobile)
     return (
       <Drawer open={open} onOpenChange={onOpenChange}>
-        <DrawerContent className="">
+        <DrawerContent className="before:bg-popover">
           <DrawerHeader>
             <DrawerTitle>
               <div className="line-clamp-1 py-1 font-semibold">
@@ -119,7 +119,7 @@ const NoteDetails = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="gap-3.5!">
+      <DialogContent className="gap-3.5!" showOverlay={false}>
         <DialogHeader>
           <DialogTitle>Note details</DialogTitle>
           <div className="line-clamp-1 py-1 font-semibold">

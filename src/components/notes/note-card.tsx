@@ -5,7 +5,7 @@ import { formatDateTime } from "@/lib/helpers/format-date-time";
 import {
   Archive03Icon,
   ArchiveOff03Icon,
-  Copy01Icon,
+  CopyIcon,
   Delete02Icon,
   Folder02Icon,
   FolderAddIcon,
@@ -527,7 +527,7 @@ const NoteCard = ({ note, folders, onPatch, view }: Props) => {
               <ContextMenuItem
                 onClick={() => handleDuplicateNote(localNote.id)}
               >
-                <HugeiconsIcon icon={Copy01Icon} strokeWidth={2} />
+                <HugeiconsIcon icon={CopyIcon} strokeWidth={2} />
                 Duplicate note
               </ContextMenuItem>
 

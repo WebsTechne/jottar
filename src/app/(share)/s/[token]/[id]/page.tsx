@@ -18,6 +18,7 @@ export default async function SharedNotePage({ params }: SharedPageProps) {
       shareLinkType: "USERNAME",
       id,
       user: { username },
+      trashedAt: null,
     },
     select: {
       archived: true,

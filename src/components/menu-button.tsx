@@ -22,7 +22,7 @@ import {
   Archive03Icon,
   StarIcon,
   LogoutSquare01Icon,
-  Moon01Icon,
+  Moon02Icon,
   Sun03Icon,
   Folder02Icon,
   Note01Icon,
@@ -205,7 +205,7 @@ function MenuButton({
                 )}
                 onClick={() => setTheme("dark")}
               >
-                <HugeiconsIcon icon={Moon01Icon} />
+                <HugeiconsIcon icon={Moon02Icon} />
               </DropdownMenuItem>
 
               <DropdownMenuItem

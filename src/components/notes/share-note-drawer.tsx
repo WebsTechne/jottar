@@ -42,7 +42,7 @@ import {
   InputGroupInput,
 } from "../ui/input-group";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Copy01Icon, CopyCheckFreeIcons } from "@hugeicons/core-free-icons";
+import { CopyIcon, CopyCheckFreeIcons } from "@hugeicons/core-free-icons";
 import { Spinner } from "../ui/spinner";
 import { copyToClipboard } from "@/lib/helpers/copy-to-clipboard";
 
@@ -134,14 +134,14 @@ const ShareNoteBody = ({
             onClick={handleCopyLink}
           >
             <HugeiconsIcon
-              icon={isCopying ? CopyCheckFreeIcons : Copy01Icon}
+              icon={isCopying ? CopyCheckFreeIcons : CopyIcon}
               className="size-5!"
             />
           </InputGroupButton>
         </InputGroup>
       </div>
 
-      <div className="flex flex-col gap-2">
+      <div className="flex-col gap-2">
         <FieldLabel htmlFor="share-note" className="cursor-pointer border-none">
           <Field orientation="horizontal" className="py-3!">
             <FieldContent>
@@ -177,7 +177,7 @@ const ShareNoteBody = ({
             <FieldContent>
               <FieldTitle>Show my username in the link</FieldTitle>
               <FieldDescription>
-                Off for an anonymous, unlisted link instead
+                Off for an anonymous, unlisted link
               </FieldDescription>
             </FieldContent>
             <Controller
@@ -233,15 +233,21 @@ const ShareNoteBody = ({
         <DrawerFooter className="grid grid-cols-2 px-2!">
           <DrawerClose asChild={true}>
             <Button
+              size="sm"
               type="reset"
               form="share-options-form"
               variant="secondary"
-              className="h-11!"
+              className="h-9! flex-1"
             >
               Cancel
             </Button>
           </DrawerClose>
-          <Button type="submit" form="share-options-form" className="h-11!">
+          <Button
+            size="sm"
+            type="submit"
+            form="share-options-form"
+            className="h-9! flex-1"
+          >
             {isSubmitting ? <Spinner /> : "Update"}
           </Button>
         </DrawerFooter>
@@ -305,7 +311,7 @@ const ShareNoteDrawer = ({
   if (isMobile)
     return (
       <Drawer open={open} onOpenChange={onOpenChange}>
-        <DrawerContent className="">
+        <DrawerContent className="before:bg-popover">
           <DrawerHeader>
             <DrawerTitle>
               <div className="line-clamp-1 py-1 font-semibold">
@@ -313,7 +319,7 @@ const ShareNoteDrawer = ({
               </div>
             </DrawerTitle>
 
-            <DrawerDescription className="line-clamp-2">
+            <DrawerDescription className="line-clamp-2 text-left">
               {preview}
             </DrawerDescription>
           </DrawerHeader>
@@ -325,7 +331,7 @@ const ShareNoteDrawer = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="gap-3.5!">
+      <DialogContent className="gap-3.5!" showOverlay={false}>
         <DialogHeader>
           <DialogTitle>Note details</DialogTitle>
           <div className="line-clamp-1 py-1 font-semibold">

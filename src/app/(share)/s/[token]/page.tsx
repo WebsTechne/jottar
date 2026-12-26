@@ -1,4 +1,3 @@
-import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import { SharedNoteClient } from "./page.client";
@@ -10,7 +9,7 @@ interface SharedPageProps {
   };
 }
 
-export type SharedNote = Prisma.NoteGetPayload<{
+type BaseSharedNote = Prisma.NoteGetPayload<{
   select: {
     archived: true;
     allowCopy: true;
@@ -20,11 +19,16 @@ export type SharedNote = Prisma.NoteGetPayload<{
     shareToken: true;
     title: true;
     trashedAt: true;
-    user: {
-      select: { displayUsername: true; name: true; image: true };
-    };
   };
 }>;
+
+export type SharedNote = BaseSharedNote & {
+  user?: {
+    displayUsername: string | null;
+    name: string | null;
+    image: string | null;
+  } | null;
+};
 
 export default async function SharedNotePage({ params }: SharedPageProps) {
   const awaitedParams = await params;
@@ -37,7 +41,12 @@ export default async function SharedNotePage({ params }: SharedPageProps) {
   //   }
 
   const note = await prisma.note.findFirst({
-    where: { shareable: true, shareLinkType: "TOKEN", shareToken: token },
+    where: {
+      shareable: true,
+      shareLinkType: "TOKEN",
+      shareToken: token,
+      trashedAt: null,
+    },
     select: {
       archived: true,
       allowCopy: true,
@@ -47,9 +56,6 @@ export default async function SharedNotePage({ params }: SharedPageProps) {
       shareToken: true,
       title: true,
       trashedAt: true,
-      user: {
-        select: { displayUsername: true, name: true, image: true },
-      },
     },
   });
 

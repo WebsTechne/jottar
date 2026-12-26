@@ -125,7 +125,7 @@ export function UpdateFolderSheet({
           role="form"
           aria-labelledby="new-form-heading"
         >
-          <FieldSet className="flex flex-col items-center gap-5 p-4">
+          <FieldSet className="flex-col items-center gap-5 p-4">
             <section className="flex w-full flex-col gap-3.5">
               <FieldTitle className="m-0! w-full text-xl leading-tight font-bold! md:text-2xl">
                 Update Folder

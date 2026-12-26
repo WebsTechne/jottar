@@ -17,7 +17,7 @@ import {
   ArrowLeft02Icon,
   Edit04Icon,
   Folder01Icon,
-  MoonIcon,
+  Moon02Icon,
   MoreVerticalIcon,
   StarIcon,
   Sun03Icon,
@@ -225,13 +225,17 @@ const NotePageClient = ({ note, folders, tags }: NotePageClientProps) => {
             <HugeiconsIcon
               icon={ArrowLeft02Icon}
               size={24}
-              // strokeWidth={2}
               className="size-6!"
             />
           </Button>
 
           <div className="flex-start min-w-0 flex-1 gap-1">
-            <span className="truncate text-lg font-semibold">
+            <span
+              className="cursor-pointer truncate text-lg font-semibold"
+              onClick={() => {
+                setDetailsOpen((p) => !p);
+              }}
+            >
               {note.title ?? "Untitled Note"}
             </span>
             <Badge variant="secondary" className="hidden px-3 sm:inline-flex">
@@ -257,11 +261,7 @@ const NotePageClient = ({ note, folders, tags }: NotePageClientProps) => {
             <DropdownMenuContent>
               {/* Edit Details*/}
               <DropdownMenuItem onClick={() => setDetailsOpen((p) => !p)}>
-                <HugeiconsIcon
-                  icon={Edit04Icon}
-                  // strokeWidth={2}
-                  className="size-4.5!"
-                />
+                <HugeiconsIcon icon={Edit04Icon} className="size-4.5!" />
                 Edit details
               </DropdownMenuItem>
 
@@ -295,7 +295,7 @@ const NotePageClient = ({ note, folders, tags }: NotePageClientProps) => {
                 ) : (
                   <span className="group">
                     <HugeiconsIcon
-                      icon={MoonIcon}
+                      icon={Moon02Icon}
                       strokeWidth={2}
                       className="size-4.5!"
                     />

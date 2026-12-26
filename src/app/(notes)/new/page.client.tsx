@@ -152,17 +152,24 @@ const NewNotePage = () => {
 
   return (
     <>
-      <header className="bg-background sticky top-0 z-1000 flex h-12 items-center justify-between gap-1 border px-2 py-2">
-        <Button variant="ghost" size="icon-sm" onClick={() => router.back()}>
-          <HugeiconsIcon
-            icon={ArrowLeft02Icon}
-            size={24}
-            strokeWidth={2}
-            className="size-6!"
-          />
-        </Button>
-        <span>New note • Jottar</span>
-        <div className="flex items-center gap-2 sm:gap-3">
+      <header className="bg-background sticky top-0 z-1000 flex h-12 items-center justify-between gap-1 border-b px-1 py-2">
+        <section className="flex-start min-w-0 flex-1 gap-1">
+          <Button variant="ghost" size="icon-sm" onClick={() => router.back()}>
+            <HugeiconsIcon
+              icon={ArrowLeft02Icon}
+              size={24}
+              className="size-6!"
+            />
+          </Button>
+
+          <div className="flex-start min-w-0 flex-1 gap-1">
+            <span className="cursor-pointer truncate text-lg font-semibold">
+              New note • Jottar
+            </span>
+          </div>
+        </section>
+
+        <div className="flex-start shrink-0">
           <ThemeToggle />
         </div>
       </header>

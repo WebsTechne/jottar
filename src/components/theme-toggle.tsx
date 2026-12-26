@@ -3,7 +3,7 @@
 import { useTheme } from "next-themes";
 import { Button } from "./ui/button";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { MoonIcon, Sun03Icon } from "@hugeicons/core-free-icons";
+import { Moon02Icon, Sun03Icon } from "@hugeicons/core-free-icons";
 import { cn } from "@/lib/utils";
 
 const ThemeToggle = ({
@@ -13,12 +13,7 @@ const ThemeToggle = ({
 }: {
   className?: string;
   variant?:
-    | "default"
-    | "destructive"
-    | "outline"
-    | "secondary"
-    | "ghost"
-    | "link";
+    "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
   size?: "icon" | "sm" | "lg" | "default";
 }) => {
   const { resolvedTheme: theme, setTheme } = useTheme();
@@ -43,7 +38,7 @@ const ThemeToggle = ({
       ) : (
         <span className="group">
           <HugeiconsIcon
-            icon={MoonIcon}
+            icon={Moon02Icon}
             size={24}
             strokeWidth={2}
             className="size-6!"
