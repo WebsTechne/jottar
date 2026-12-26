@@ -8,10 +8,17 @@ export default async function NotesLayout({
 }: {
   children: ReactNode;
 }) {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const requestHeaders = await headers();
+  const session = await auth.api.getSession({ headers: await requestHeaders });
 
   if (!session) {
-    redirect("/welcome");
+    // Set by proxy.ts. The /welcome page validates it before using it.
+    const path = requestHeaders.get("x-pathname");
+    redirect(
+      path && path !== "/"
+        ? `/welcome?returnTo=${encodeURIComponent(path)}`
+        : "/welcome",
+    );
   }
 
   return <>{children}</>;

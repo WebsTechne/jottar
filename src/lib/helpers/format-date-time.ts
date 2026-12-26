@@ -19,4 +19,32 @@ function formatDateTime(input: string) {
   return { date: formattedDate, time: formattedTime };
 }
 
-export { formatDateTime };
+function getAgoLabel(input: string | Date) {
+  const date = new Date(input).getTime();
+  const now = Date.now();
+
+  const diff = (now - date) / 1000;
+
+  const marks = [
+    { label: "year", seconds: 60 * 60 * 24 * 365 },
+    { label: "month", seconds: 60 * 60 * 24 * 30 },
+    { label: "week", seconds: 60 * 60 * 24 * 7 },
+    { label: "day", seconds: 60 * 60 * 24 },
+    { label: "hour", seconds: 60 * 60 },
+    { label: "minute", seconds: 60 },
+  ];
+
+  if (Number.isNaN(date)) return "unknown";
+
+  for (const mark of marks) {
+    const count = Math.floor(diff / mark.seconds);
+
+    if (count >= 1) {
+      return `${count} ${mark.label}${count === 1 ? "" : "s"} ago`;
+    }
+  }
+
+  return "< 1 minute ago";
+}
+
+export { formatDateTime, getAgoLabel };

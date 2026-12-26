@@ -29,6 +29,7 @@ export default async function SharedNotePage({ params }: SharedPageProps) {
       shareToken: true,
       title: true,
       trashedAt: true,
+      updatedAt: true,
       user: {
         select: { displayUsername: true, name: true, image: true },
       },

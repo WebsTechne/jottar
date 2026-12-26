@@ -43,6 +43,7 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer";
+import { getAgoLabel } from "@/lib/helpers/format-date-time";
 
 function Content({
   anonymous,
@@ -60,6 +61,8 @@ function Content({
   const { theme, setTheme } = useTheme();
 
   const { user } = note;
+
+  const lastUpdated = getAgoLabel(note.updatedAt);
 
   return (
     <section className="flex-col gap-3">
@@ -93,7 +96,7 @@ function Content({
       >
         <div>
           <HugeiconsIcon icon={Calendar04Icon} size={16} />
-          <span>Last updated 3 days ago</span>
+          <span>Last updated {lastUpdated}</span>
         </div>
 
         <div>

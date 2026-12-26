@@ -1,6 +1,5 @@
 "use client";
 
-import ScrollTest from "@/components/scroll-test";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -14,7 +13,7 @@ import { QuillWrite01Icon } from "@hugeicons/core-free-icons";
 
 gsap.registerPlugin(SplitText);
 
-export default function PageContent() {
+export default function PageContent({ returnTo }: { returnTo: string }) {
   const lenisRef = useRef<any>(null);
 
   useEffect(() => {
@@ -116,7 +115,7 @@ export default function PageContent() {
             <div className="mt-5">
               <Link
                 className={buttonVariants({ variant: "default", size: "lg" })}
-                href={`/auth/sign-in?returnTo=${encodeURIComponent("/")}`}
+                href={`/auth/sign-in?returnTo=${encodeURIComponent(returnTo)}`}
               >
                 <HugeiconsIcon
                   icon={QuillWrite01Icon}
