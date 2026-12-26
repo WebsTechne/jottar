@@ -5,7 +5,7 @@ import { Prisma } from "@prisma/client";
 
 interface SharedPageProps {
   params: {
-    token: string;
+    slug: string;
   };
 }
 
@@ -33,7 +33,7 @@ export type SharedNote = BaseSharedNote & {
 
 export default async function SharedNotePage({ params }: SharedPageProps) {
   const awaitedParams = await params;
-  const token = awaitedParams.token;
+  const token = awaitedParams.slug;
 
   //   const session = await auth.api.getSession({ headers: await headers() });
   //

@@ -4,20 +4,20 @@ import { SharedNoteClient } from "../page.client";
 
 interface SharedPageProps {
   params: Promise<{
-    username: string;
+    slug: string;
     id: string;
   }>;
 }
 
 export default async function SharedNotePage({ params }: SharedPageProps) {
-  const { username, id } = await params;
+  const { slug, id } = await params;
 
   const note = await prisma.note.findFirst({
     where: {
       shareable: true,
       shareLinkType: "USERNAME",
       id,
-      user: { username },
+      user: { username: slug },
       trashedAt: null,
     },
     select: {
