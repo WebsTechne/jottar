@@ -20,11 +20,20 @@ export default function Image() {
         color: "#fafafa",
       }}
     >
-      <div style={{ fontSize: 128, fontWeight: 900, letterSpacing: -3 }}>
+      <div
+        style={{
+          fontSize: 128,
+          fontWeight: 900,
+          display: "flex",
+          gap: 3,
+          alignItems: "center",
+          letterSpacing: -3,
+        }}
+      >
         <HugeiconsIcon
           icon={QuillWrite01Icon}
           strokeWidth={2}
-          style={{ height: 24, width: 24, marginRight: 16 }}
+          style={{ height: 24, width: 24 }}
         />
         Jottar
       </div>
