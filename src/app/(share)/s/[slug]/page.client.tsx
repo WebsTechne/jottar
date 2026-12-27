@@ -304,9 +304,9 @@ function SharedNoteClient({ note }: { note: SharedNote }) {
               </Avatar>
               <span className="text-muted-foreground mr-1 text-sm font-semibold not-md:hidden">
                 Shared by{" "}
-                <b className="text-link">
+                <span className="text-link">
                   {note.user?.displayUsername ?? "Unknown"}
-                </b>
+                </span>
               </span>
             </div>
           )}
