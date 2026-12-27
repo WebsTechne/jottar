@@ -1,3 +1,5 @@
+import { QuillWrite01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { ImageResponse } from "next/og";
 
 export const alt = "Jottar — Jot things down";
@@ -18,7 +20,12 @@ export default function Image() {
         color: "#fafafa",
       }}
     >
-      <div style={{ fontSize: 128, fontWeight: 700, letterSpacing: -4 }}>
+      <div style={{ fontSize: 128, fontWeight: 900, letterSpacing: -3 }}>
+        <HugeiconsIcon
+          icon={QuillWrite01Icon}
+          strokeWidth={2}
+          style={{ height: 24, width: 24, marginRight: 16 }}
+        />
         Jottar
       </div>
       <div style={{ fontSize: 40, color: "#a1a1aa", marginTop: 16 }}>

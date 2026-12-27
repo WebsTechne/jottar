@@ -1,24 +1,18 @@
-import prisma from "@/lib/prisma";
-import { notFound } from "next/navigation";
-import { SharedNoteClient } from "./page.client";
+import type { Metadata } from "next";
 import { Prisma } from "@prisma/client";
+import { notFound } from "next/navigation";
+import { getSharedNoteByToken } from "@/lib/fetch/get-shared-note";
+import { buildSharedMetadata } from "@/lib/shared-note-metadata";
+import { SharedNoteClient } from "./page.client";
 
-interface SharedPageProps {
-  params: {
-    slug: string;
-  };
-}
+type Props = { params: Promise<{ slug: string }> };
 
 type BaseSharedNote = Prisma.NoteGetPayload<{
   select: {
-    archived: true;
     allowCopy: true;
     content: true;
-    shareable: true;
     shareLinkType: true;
-    shareToken: true;
     title: true;
-    trashedAt: true;
     updatedAt: true;
   };
 }>;
@@ -31,36 +25,14 @@ export type SharedNote = BaseSharedNote & {
   } | null;
 };
 
-export default async function SharedNotePage({ params }: SharedPageProps) {
-  const awaitedParams = await params;
-  const token = awaitedParams.slug;
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  return buildSharedMetadata(await getSharedNoteByToken(slug));
+}
 
-  //   const session = await auth.api.getSession({ headers: await headers() });
-  //
-  //   if (!session) {
-  //     return notFound();
-  //   }
-
-  const note = await prisma.note.findFirst({
-    where: {
-      shareable: true,
-      shareLinkType: "TOKEN",
-      shareToken: token,
-      trashedAt: null,
-    },
-    select: {
-      archived: true,
-      allowCopy: true,
-      content: true,
-      shareable: true,
-      shareLinkType: true,
-      shareToken: true,
-      title: true,
-      trashedAt: true,
-      updatedAt: true,
-    },
-  });
-
+export default async function SharedNotePage({ params }: Props) {
+  const { slug } = await params;
+  const note = await getSharedNoteByToken(slug);
   if (!note) return notFound();
 
   return <SharedNoteClient note={note} />;

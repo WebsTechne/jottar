@@ -1,41 +1,19 @@
-import prisma from "@/lib/prisma";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getSharedNoteByUsername } from "@/lib/fetch/get-shared-note";
+import { buildSharedMetadata } from "@/lib/shared-note-metadata";
 import { SharedNoteClient } from "../page.client";
 
-interface SharedPageProps {
-  params: Promise<{
-    slug: string;
-    id: string;
-  }>;
+type Props = { params: Promise<{ slug: string; id: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug: username, id } = await params;
+  return buildSharedMetadata(await getSharedNoteByUsername(username, id));
 }
 
-export default async function SharedNotePage({ params }: SharedPageProps) {
-  const { slug, id } = await params;
-
-  const note = await prisma.note.findFirst({
-    where: {
-      shareable: true,
-      shareLinkType: "USERNAME",
-      id,
-      user: { username: slug },
-      trashedAt: null,
-    },
-    select: {
-      archived: true,
-      allowCopy: true,
-      content: true,
-      shareable: true,
-      shareLinkType: true,
-      shareToken: true,
-      title: true,
-      trashedAt: true,
-      updatedAt: true,
-      user: {
-        select: { displayUsername: true, name: true, image: true },
-      },
-    },
-  });
-
+export default async function SharedNotePage({ params }: Props) {
+  const { slug: username, id } = await params;
+  const note = await getSharedNoteByUsername(username, id);
   if (!note) return notFound();
 
   return <SharedNoteClient note={note} />;

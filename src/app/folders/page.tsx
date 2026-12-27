@@ -1,12 +1,16 @@
 // app/folders/page.tsx
-import { FoldersListSkeleton } from "./page.client";
-import { Suspense } from "react";
-import { FoldersListServer } from "./page.server";
-import { FolderHeader } from "./folder-header";
-import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
-import { NewFolderLink } from "./new-folder-link";
 import { MenuButton } from "@/components/menu-button";
+import { auth } from "@/lib/auth";
+import { pageMetadata } from "@/lib/page-metadata";
+import { Metadata } from "next";
+import { headers } from "next/headers";
+import { Suspense } from "react";
+import { FolderHeader } from "./folder-header";
+import { NewFolderLink } from "./new-folder-link";
+import { FoldersListSkeleton } from "./page.client";
+import { FoldersListServer } from "./page.server";
+
+export const metadata: Metadata = pageMetadata.notes;
 
 export default async function NotesPage() {
   const session = await auth.api.getSession({ headers: await headers() });

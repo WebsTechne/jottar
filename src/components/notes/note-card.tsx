@@ -577,7 +577,8 @@ const NoteCard = ({ note, folders, onPatch, view }: Props) => {
             </>
           )}
 
-          {!localNote.archived && !localNote.trashedAt && (
+          {/*{!localNote.archived && !localNote.trashedAt && (*/}
+          {!localNote.trashedAt && (
             <ContextMenuItem onClick={() => handleShareNoteDrawerChange(true)}>
               <HugeiconsIcon icon={Share01Icon} strokeWidth={2} />
               Share note

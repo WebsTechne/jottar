@@ -1,12 +1,16 @@
 // app/page.tsx
-import { NotesListSkeleton } from "./notes/page.client";
-import Link from "next/link";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowUpRight03Icon } from "@hugeicons/core-free-icons";
-import { NotesListServer } from "./notes/page.server";
-import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { pageMetadata } from "@/lib/page-metadata";
+import { ArrowUpRight03Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
 import { FoldersOverviewServer } from "../folders/page.server";
+import { NotesListSkeleton } from "./notes/page.client";
+import { NotesListServer } from "./notes/page.server";
+
+export const metadata: Metadata = pageMetadata.home;
 
 export default async function Page() {
   const widths = [144.34, 160.13, 92.55, 120.31];

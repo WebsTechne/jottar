@@ -1,7 +1,11 @@
 // app/notes/page.tsx
-import { NotesListSkeleton } from "./page.client";
+import { pageMetadata } from "@/lib/page-metadata";
+import { Metadata } from "next";
 import { Suspense } from "react";
+import { NotesListSkeleton } from "./page.client";
 import { NotesListServer } from "./page.server";
+
+export const metadata: Metadata = pageMetadata.notes;
 
 export default async function NotesPage() {
   return (
